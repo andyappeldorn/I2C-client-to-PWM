@@ -58,14 +58,14 @@ void PWM2_16BIT_Initialize(void)
     //PWMLDS Autoload disabled; 
     PWM2LDS = 0x0;
 
-    //PWMPRL 20; 
-    PWM2PRL = 0x14;
+    //PWMPRL 225; 
+    PWM2PRL = 0xE1;
 
-    //PWMPRH 2; 
-    PWM2PRH = 0x2;
+    //PWMPRH 4; 
+    PWM2PRH = 0x4;
 
-    //PWMCPRE Prescale by 2; 
-    PWM2CPRE = 0x1;
+    //PWMCPRE Prescale by 256; 
+    PWM2CPRE = 0xFF;
 
     //PWMPIPOS No postscale; 
     PWM2PIPOS = 0x0;
@@ -79,17 +79,17 @@ void PWM2_16BIT_Initialize(void)
     //PWMPOL1 disabled; PWMPOL2 disabled; PWMPPEN disabled; PWMMODE Left aligned mode; 
     PWM2S1CFG = 0x0;
 
-    //PWMS1P1L 10; 
-    PWM2S1P1L = 0xA;
+    //PWMS1P1L 113; 
+    PWM2S1P1L = 0x71;
 
-    //PWMS1P1H 1; 
-    PWM2S1P1H = 0x1;
+    //PWMS1P1H 2; 
+    PWM2S1P1H = 0x2;
 
-    //PWMS1P2L 21; 
-    PWM2S1P2L = 0x15;
+    //PWMS1P2L 0; 
+    PWM2S1P2L = 0x0;
 
-    //PWMS1P2H 2; 
-    PWM2S1P2H = 0x2;
+    //PWMS1P2H 0; 
+    PWM2S1P2H = 0x0;
     
     //Clear PWM2_16BIT period interrupt flag
     PIR3bits.PWM2PIF = 0;

@@ -1,7 +1,7 @@
 {
     "configurations": [
         {
-            "reference": "@conf1",
+            "reference": "default",
             "toolSerial": "MCHP3434041800002893"
         }
     ]

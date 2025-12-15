@@ -3,9 +3,11 @@
     "configurations": [
         {
             "name": "default",
-            "id": "conf1",
+            "id": "",
             "device": "PIC16F17146",
+            "imageType": "application",
             "imagePath": "./out/I2C_to_PWM/default.elf",
+            "toolProperties": "default-tool-base",
             "tool": "PKOB nano",
             "packs": [
                 {
@@ -34,6 +36,11 @@
                 "compiler++.isolate-each-function": true,
                 "compiler++.optimization-level": "-O1"
             }
+        },
+        {
+            "name": "default-tool-base",
+            "type": "tool",
+            "properties": {}
         }
     ],
     "fileSets": [

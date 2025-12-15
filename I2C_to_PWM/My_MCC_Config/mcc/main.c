@@ -46,6 +46,7 @@
 volatile uint32_t tick_ms = 0;
 volatile uint32_t tick_pwmChange = 0;
 volatile uint8_t myPwmVal = 0;
+volatile uint32_t dutyCycleVal;
 // tick timer callback
 void myTickTimerCB(void) {
   tick_ms++;
@@ -61,6 +62,21 @@ void sendDvPacket(void) {
   UART1_Write(myPwmVal);
   while (!EUSART1_IsTxDone())
     ;
+  // PWM2PR, 16b
+  UART1_Write(PWM2PR >> 8); // high byte
+  while (!EUSART1_IsTxDone())
+    ;
+  UART1_Write(PWM2PR & 0xFF); // low byte
+  while (!EUSART1_IsTxDone())
+    ;
+  // dutyCycleVal, 16b
+  UART1_Write(dutyCycleVal >> 8); // high byte
+  while (!EUSART1_IsTxDone())
+    ;
+  UART1_Write(dutyCycleVal & 0xFF); // low byte
+  while (!EUSART1_IsTxDone())
+    ;
+
   // end frame
   UART1_Write(0x55);
   while (!EUSART1_IsTxDone())
@@ -81,8 +97,10 @@ int main(void) {
   100-1kHz = 1-100% duty
   1kHz-10kHz = 5-100% duty
   10kHz-30kHz = 3-100%
+  100Hz: PR2
   */
 
+#if 0 // testing _pwm_lib.c
   pwm_config_t pwm_cfg;
   pwm_error_t error;
 
@@ -97,35 +115,21 @@ int main(void) {
     
     // Start PWM
     PWM_Start(PWM_MODULE_CCP2);
-
-    // Print actual values (for debugging)
-    // printf("Requested: 1000Hz, 50%%\n");
-    // printf("Actual: %lu Hz, %.2f%%\n", pwm_cfg.actual_freq_hz,
-    // pwm_cfg.actual_duty_cycle); printf("PR2=%u, CCPR1L=%u\n",
-    // pwm_cfg.pr2_value, pwm_cfg.ccpr1l_value);
   }
+#endif
 
   while (1) {
-    if (tick_pwmChange > 5) {
+    if (tick_pwmChange > 50) {
       tick_pwmChange = 0;
-
-#if 0
-            if(myPwmVal<0xFF){
-                myPwmVal++;
-                PWM2_16BIT_SetSlice1Output1DutyCycleRegister(myPwmVal);
-                PWM2_16BIT_LoadBufferRegisters();
-                sendDvPacket();
-            }
-            else{
-                myPwmVal=0;
-                PWM2_16BIT_SetSlice1Output1DutyCycleRegister(myPwmVal);
-                PWM2_16BIT_LoadBufferRegisters();
-                sendDvPacket();
-            }
-#endif
-#if 0 
-      // PWM2_16BIT_SetSlice1Output1DutyCycleRegister((PWM2PRL / 2));
-      // PWM2_16BIT_LoadBufferRegisters();
+#if 1
+      if (myPwmVal++ >= 100) {
+        myPwmVal = 1;
+      }
+      dutyCycleVal = myPwmVal * PWM2PR;
+      dutyCycleVal /= 100;
+      PWM2_16BIT_SetSlice1Output1DutyCycleRegister((uint16_t)dutyCycleVal);
+      PWM2_16BIT_LoadBufferRegisters();
+      sendDvPacket();
 #endif
     }
   }
