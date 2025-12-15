@@ -1,0 +1,50 @@
+# .gitignore created for VS Code MPLAB Extensions projects
+# created by: Andy Appeldorn
+
+# VS Code directories
+# .vscode/
+# cmake/
+_build/
+out/
+
+# MCC System and Backup Files
+*.c.bak
+*.h.bak
+*.bak*
+*.mc3.bak*
+**/queuelogs/
+
+# Intermediate Build Files
+*.d
+*.pre
+*.p1
+*.lst
+*.sym
+*.obj
+*.o
+*.sdb
+*.obj.dmp
+*.map
+
+# NetBeans directories
+html/
+nbbuild/
+nbdist/
+nbactions.xml
+nb-configuration.xml
+funclist
+
+# MPLAB X directories - not needed for portability
+**/nbproject/private/
+**/.generated_files/
+**/nbproject/Makefile-*
+**/nbproject/Package-default.bash
+
+# Build Directories
+[Dd]ebug/
+[Bb]uild/
+[Dd]ist/
+[Dd]isassembly/
+
+# Secure directory - not tracked in version control
+[Ss]ecure/
